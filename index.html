@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Two Colors, Fourteen Days — untuk Marcelline</title>
+    <meta
+      name="description"
+      content="Empat belas hari, dua warna, satu cerita. Untuk Marcelline."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy-deep: #0a1628;
+        --navy-mid: #16294a;
+        --navy-line: #3d5a8a;
+        --pink-soft: #f6c8d9;
+        --pink-bright: #f2789e;
+        --paper: #faf6f2;
+        --ink-light: #f3ede6;
+        --ink-muted: #b9c2d4;
+        --serif: "Fraunces", serif;
+        --sans: "Inter", sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--navy-deep);
+        color: var(--ink-light);
+        font-family: var(--sans);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      ::selection {
+        background: var(--pink-bright);
+        color: var(--navy-deep);
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        position: relative;
+        padding: 2rem 1.25rem;
+        background:
+          radial-gradient(
+            ellipse 80% 60% at 15% 0%,
+            rgba(242, 120, 158, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 70% 60% at 85% 100%,
+            rgba(61, 90, 138, 0.35),
+            transparent 60%
+          ),
+          var(--navy-deep);
+      }
+
+      .hero-eyebrow {
+        font-family: var(--sans);
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: var(--ink-muted);
+        margin-bottom: 1.5rem;
+        opacity: 0;
+        animation: fadeUp 1s ease forwards 0.2s;
+      }
+
+      .hero-title {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(2.4rem, 7vw, 5.2rem);
+        line-height: 1.05;
+        max-width: 16ch;
+        opacity: 0;
+        animation: fadeUp 1.1s ease forwards 0.5s;
+      }
+
+      .hero-title em {
+        font-style: italic;
+        font-weight: 500;
+        background: linear-gradient(
+          100deg,
+          var(--pink-bright) 20%,
+          var(--pink-soft) 45%,
+          var(--navy-line) 75%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .hero-sub {
+        margin-top: 1.6rem;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: clamp(1rem, 2.4vw, 1.3rem);
+        color: var(--ink-muted);
+        opacity: 0;
+        animation: fadeUp 1.1s ease forwards 0.8s;
+      }
+
+      .hero-dates {
+        margin-top: 2.4rem;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        color: var(--pink-soft);
+        opacity: 0;
+        animation: fadeUp 1.1s ease forwards 1.05s;
+      }
+
+      .hero-scroll {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1px;
+        height: 48px;
+        background: linear-gradient(var(--pink-bright), var(--navy-line));
+        opacity: 0;
+        animation:
+          fadeUp 1s ease forwards 1.4s,
+          pulseLine 2.4s ease-in-out infinite 2.4s;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes pulseLine {
+        0%,
+        100% {
+          opacity: 0.35;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      /* ---------- LETTER INTRO ---------- */
+      .letter {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 5rem 1.25rem;
+      }
+
+      .letter p {
+        font-family: var(--serif);
+        font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+        font-weight: 300;
+        color: var(--ink-light);
+        margin-bottom: 1.6rem;
+      }
+
+      .letter p:first-child::first-letter {
+        font-size: 3.2rem;
+        font-weight: 500;
+        color: var(--pink-bright);
+        float: left;
+        line-height: 0.8;
+        padding-right: 0.15em;
+        padding-top: 0.1em;
+      }
+
+      .letter .sign {
+        margin-top: 2.5rem;
+        font-style: italic;
+        color: var(--pink-soft);
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition:
+          opacity 0.9s ease,
+          transform 0.9s ease;
+      }
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ---------- TIMELINE ---------- */
+      .timeline-section {
+        position: relative;
+        padding: 1rem 1.25rem 5rem;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      .timeline-heading {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+
+      .timeline-heading .eyebrow {
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: var(--ink-muted);
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .timeline-heading h2 {
+        font-family: var(--serif);
+        font-weight: 400;
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+      }
+
+      .spine {
+        position: absolute;
+        left: 20px;
+        top: 9.5rem;
+        bottom: 5rem;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          var(--pink-bright) 0%,
+          var(--pink-soft) 20%,
+          var(--navy-line) 55%,
+          var(--navy-line) 75%,
+          var(--pink-bright) 100%
+        );
+        opacity: 0.55;
+      }
+
+      .day {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 3.5rem;
+        align-items: center;
+        padding-left: 40px;
+      }
+
+      .day-card {
+        grid-column: 1;
+        grid-row: 2;
+      }
+      .day-photo {
+        grid-column: 1;
+        grid-row: 1;
+      }
+
+      .day-dot {
+        position: absolute;
+        left: 20px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--pink-bright);
+        box-shadow: 0 0 0 5px rgba(242, 120, 158, 0.15);
+        z-index: 2;
+      }
+
+      .day:nth-child(even) .day-dot {
+        background: var(--navy-line);
+        box-shadow: 0 0 0 5px rgba(61, 90, 138, 0.25);
+      }
+
+      .day-number {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 0.95rem;
+        color: var(--pink-soft);
+        margin-bottom: 0.4rem;
+        display: block;
+      }
+
+      .day:nth-child(even) .day-number {
+        color: var(--navy-line);
+      }
+
+      .day-date {
+        font-size: 0.75rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-muted);
+        margin-bottom: 0.8rem;
+      }
+
+      .day-title {
+        font-family: var(--serif);
+        font-weight: 500;
+        font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+        margin-bottom: 0.9rem;
+      }
+
+      .day-text {
+        font-size: 0.98rem;
+        color: var(--ink-muted);
+        font-weight: 300;
+      }
+
+      .day-photo {
+        aspect-ratio: 16/10;
+        border-radius: 2px;
+        overflow: hidden;
+        background: var(--navy-mid);
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .day-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .day-photo .placeholder {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+        text-align: center;
+        padding: 1rem;
+        background: linear-gradient(
+          135deg,
+          rgba(242, 120, 158, 0.08),
+          rgba(61, 90, 138, 0.14)
+        );
+      }
+
+      /* ---------- MEDIA GALLERY (fills .day-photo container) ---------- */
+      .day-media {
+        position: relative;
+        display: flex;
+        gap: 8px;
+        width: 100%;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+      }
+      .day-media::-webkit-scrollbar {
+        display: none;
+      }
+
+      .day-media.empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 1rem;
+      }
+      .day-media.empty p {
+        font-family: var(--serif);
+        font-style: italic;
+        font-size: 0.85rem;
+        color: var(--ink-muted);
+      }
+
+      .media-item {
+        position: relative;
+        flex: 0 0 100%;
+        height: 100%;
+        scroll-snap-align: start;
+        overflow: hidden;
+        background: var(--navy-mid);
+        cursor: pointer;
+      }
+      .media-item img,
+      .media-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        pointer-events: none;
+      }
+      .media-item .play-badge {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .media-item .play-badge svg {
+        width: 34px;
+        height: 34px;
+        filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5));
+      }
+
+      .media-count {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        z-index: 3;
+        background: rgba(10, 22, 40, 0.65);
+        backdrop-filter: blur(4px);
+        color: var(--ink-light);
+        font-size: 0.68rem;
+        letter-spacing: 0.05em;
+        padding: 3px 8px;
+        border-radius: 20px;
+        pointer-events: none;
+      }
+
+      /* ---------- LIGHTBOX ---------- */
+      .lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        background: rgba(6, 12, 22, 0.94);
+        backdrop-filter: blur(6px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 3rem 1rem;
+      }
+      .lightbox.open {
+        display: flex;
+      }
+
+      .lightbox-content {
+        max-width: 90vw;
+        max-height: 82vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .lightbox-content img,
+      .lightbox-content video {
+        max-width: 90vw;
+        max-height: 82vh;
+        border-radius: 4px;
+        object-fit: contain;
+      }
+
+      .lightbox-close,
+      .lightbox-prev,
+      .lightbox-next {
+        position: fixed;
+        background: rgba(10, 22, 40, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: var(--ink-light);
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 201;
+      }
+      .lightbox-close:hover,
+      .lightbox-prev:hover,
+      .lightbox-next:hover {
+        border-color: var(--pink-bright);
+      }
+
+      .lightbox-close {
+        top: 1.25rem;
+        right: 1.25rem;
+      }
+      .lightbox-prev {
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+      .lightbox-next {
+        right: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .lightbox-index {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        color: var(--ink-muted);
+        z-index: 201;
+      }
+
+      @media (max-width: 600px) {
+        .lightbox-prev,
+        .lightbox-next {
+          display: none;
+        }
+      }
+
+      .day.pending .day-card {
+        opacity: 0.6;
+      }
+      .day.pending .day-title {
+        font-style: italic;
+        color: var(--ink-muted);
+      }
+      .day.pending .day-photo {
+        opacity: 0.4;
+      }
+
+      .day.farewell .day-title {
+        color: var(--pink-bright);
+      }
+
+      /* ---------- CLOSING ---------- */
+      .closing {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 4rem 1.25rem 6rem;
+        text-align: center;
+      }
+
+      .closing .divider {
+        width: 48px;
+        height: 1px;
+        background: linear-gradient(
+          to right,
+          var(--pink-bright),
+          var(--navy-line)
+        );
+        margin: 0 auto 3rem;
+      }
+
+      .closing p {
+        font-family: var(--serif);
+        font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+        font-weight: 300;
+        color: var(--ink-light);
+        margin-bottom: 1.5rem;
+      }
+
+      .closing .sign-off {
+        margin-top: 2rem;
+        font-style: italic;
+        color: var(--pink-soft);
+        font-size: 1.1rem;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        font-size: 0.75rem;
+        color: var(--navy-line);
+        letter-spacing: 0.08em;
+      }
+
+      /* ---------- MUSIC CONTROL ---------- */
+      .music-toggle {
+        position: fixed;
+        bottom: 1.5rem;
+        right: 1.5rem;
+        z-index: 50;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(10, 22, 40, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition:
+          border-color 0.3s ease,
+          transform 0.2s ease;
+      }
+      .music-toggle:hover {
+        border-color: var(--pink-bright);
+        transform: scale(1.05);
+      }
+      .music-toggle:active {
+        transform: scale(0.95);
+      }
+
+      .music-toggle svg {
+        width: 17px;
+        height: 17px;
+        display: block;
+      }
+
+      .music-bars {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2.5px;
+        width: 17px;
+        height: 17px;
+      }
+      .music-bars span {
+        display: block;
+        width: 2.5px;
+        background: var(--pink-soft);
+        border-radius: 1px;
+        animation: musicBar 0.9s ease-in-out infinite;
+      }
+      .music-bars span:nth-child(1) {
+        height: 40%;
+        animation-delay: 0s;
+      }
+      .music-bars span:nth-child(2) {
+        height: 100%;
+        animation-delay: 0.15s;
+      }
+      .music-bars span:nth-child(3) {
+        height: 65%;
+        animation-delay: 0.3s;
+      }
+      .music-bars span:nth-child(4) {
+        height: 85%;
+        animation-delay: 0.45s;
+      }
+
+      @keyframes musicBar {
+        0%,
+        100% {
+          transform: scaleY(0.4);
+        }
+        50% {
+          transform: scaleY(1);
+        }
+      }
+
+      .music-toggle.paused .music-bars span {
+        animation-play-state: paused;
+        transform: scaleY(0.4);
+        background: var(--ink-muted);
+      }
+
+      @media (max-width: 760px) {
+        .music-toggle {
+          bottom: 1.25rem;
+          right: 1.25rem;
+          width: 40px;
+          height: 40px;
+        }
+      }
+
+      /* ---------- DESKTOP ENHANCEMENT (≥761px) ---------- */
+      @media (min-width: 761px) {
+        .hero {
+          padding: 2rem 1.5rem;
+        }
+        .letter {
+          padding: 9rem 1.5rem;
+        }
+        .timeline-section {
+          padding: 2rem 1.5rem 8rem;
+        }
+        .timeline-heading {
+          margin-bottom: 5rem;
+        }
+        .closing {
+          padding: 6rem 1.5rem 10rem;
+        }
+
+        .spine {
+          left: 50%;
+          top: 14rem;
+          bottom: 8rem;
+          transform: translateX(-50%);
+        }
+
+        .day {
+          grid-template-columns: 1fr 1fr;
+          gap: 3.5rem;
+          margin-bottom: 5.5rem;
+          padding-left: 0;
+        }
+        .day-card {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .day-photo {
+          grid-column: 2;
+          grid-row: 1;
+          aspect-ratio: 4/5;
+        }
+        .day:nth-child(even) .day-card {
+          grid-column: 2;
+        }
+        .day:nth-child(even) .day-photo {
+          grid-column: 1;
+          grid-row: 1;
+        }
+
+        .day-dot {
+          left: 50%;
+        }
+        .day-title {
+          font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+        }
+        .day-text {
+          font-size: 0.98rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .hero-title {
+          font-size: 2.1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="hero">
+      <span class="hero-eyebrow">2 — 15 July 2026</span>
+      <h1 class="hero-title">Two Colors,<br /><em>Fourteen Days</em></h1>
+      <p class="hero-sub">for Marcelline</p>
+      <div class="hero-scroll"></div>
+    </section>
+
+    <section class="letter">
+      <p class="reveal">
+        Ini dimulai dari pesan jam 3 pagi di Bumble. Empat belas hari
+        setelahnya, aku masih hafal urutannya satu-satu — nasi kuning yang
+        keburu dingin, bunga di Kayoon, and countless begadang sampai pagi.
+      </p>
+      <p class="reveal">
+        Ini cara aku mengekspresikan perasaanku sekaligus mengenang memori
+        memori kita, Aku harap website ini bisa terus mengingatkan cerita kita
+        selama 14 hari.
+      </p>
+    </section>
+
+    <section class="timeline-section">
+      <div class="timeline-heading reveal">
+        <span class="eyebrow">Journey of</span>
+        <h2>Our Fourteen Days</h2>
+      </div>
+
+      <div class="spine"></div>
+
+      <!-- DAY 1 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 01</span>
+          <div class="day-date">Kamis, 2 Juli 2026</div>
+          <h3 class="day-title">First Met ?</h3>
+          <p class="day-text">
+            Matched di Bumble jam 3 pagi, terus ngobrol tanpa jeda sampai jam 6.
+            Daripada tidur, kita malah memutuskan sarapan nasi kuning bareng di
+            Mulyosari, lanjut ngopi di Fore. Disitu kita ngerasa klop gasih
+            ngobrolnya, makanya sebelum pulang, kita udah janjian date kedua
+            buat besok — padahal baru aja ketemu. (Ini kali pertama aku cium
+            parfum kamu)
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="01"></div>
+        </div>
+      </article>
+
+      <!-- DAY 2 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 02</span>
+          <div class="day-date">Jumat, 3 Juli 2026</div>
+          <h3 class="day-title">We Just Knew</h3>
+          <p class="day-text">
+            Ke Tunjungan Plaza, makan Kimukatsu, beli Teazzi, terus muter-muter
+            Surabaya sambil beli bunga di Kayoon. Berakhir di Oriental Kopitiam
+            Gwalk sampai jam 2 pagi — deep talk, cerita masa lalu masing-masing.
+            Aku meminjamkan jaket hijauku buat kamu karena kamu kedinginan
+            pulang di jam 2 pagi. Di titik itu saat kita pertama kali pegangan
+            tangan, dan kita berdua sebenernya bingung apakah ini kecepetan atau
+            ngga.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="02"></div>
+        </div>
+      </article>
+
+      <!-- DAY 3 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 03</span>
+          <div class="day-date">Sabtu, 4 Juli 2026</div>
+          <h3 class="day-title">Closed For The Night</h3>
+          <p class="day-text">
+            Kamu minta temenin aku untuk cuci motor malem malem, tapi ternyata
+            udah pada tutup karena kemaleman, Jadinya kita cuma muter muter pake
+            motor pink kamu yang ada stiker MRot, ngetes CC kamu di hokky,muter
+            muter ITS, terakhir lanjut makan Ayam Geprek Maszeh sampe tengah
+            malam. (Ini pertama kali kamu peluk aku di motor btw, terus aku
+            ngeliat sg kamu sambil pegang bunga dengan caption #bismillah).
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="03"></div>
+        </div>
+      </article>
+
+      <!-- DAY 4 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 04</span>
+          <div class="day-date">Minggu, 5 Juli 2026</div>
+          <h3 class="day-title">Before Sunrise</h3>
+          <p class="day-text">
+            Kamu ngajakin aku Movie Date nonton "Before Sunrise", kita video
+            call dari jam 9 malem sampai jam 6 pagi. Ngobrolin hal hal random,
+            curhat, deep talk, ngomongin hal hal sedih, buruk, dan bahagia yang
+            pernah kita alamin. disini juga kamu nyanyiin lagu buat aku. Im so
+            happy!
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="04"></div>
+        </div>
+      </article>
+
+      <!-- DAY 5 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 05</span>
+          <div class="day-date">Senin, 6 Juli 2026</div>
+          <h3 class="day-title">Study Date</h3>
+          <p class="day-text">
+            Studydate di Imba. Yang katanya mau bantuin aku buat X-Banner buat
+            TA ku, tapi kamu malah terdistraksi nonton video klip lagu sama buat
+            VIdeo Tiktok ngerating. Terus pada akhirnya lagi lagi kita deeptalk,
+            ngomongin hal hal gajelas sampe matahari terbit. Waktu di parkiran
+            kamu minta aku buat peluk kamu. Lucuuuu tapi aku malu maaf ya.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="05"></div>
+        </div>
+      </article>
+
+      <!-- DAY 6 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 06</span>
+          <div class="day-date">Selasa, 7 Juli 2026</div>
+          <h3 class="day-title">Just Dinner</h3>
+          <p class="day-text">
+            Setelah cape begadang di Imba, kamu tidur tapi aku harus ke kampus
+            buat ngurus Yudisium. Aku baru tidur jam 3an dan kamu ngajak aku
+            makan malem. Pada akhirnya kita ketemu untuk makan malem di Penyetan
+            Mulyosari sebelah Alfa. kita ngestalk sosial media orang tua kita
+            buat tau cerita masa kecil kita masing masing.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="06"></div>
+        </div>
+      </article>
+
+      <!-- DAY 7 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 07</span>
+          <div class="day-date">Rabu, 8 Juli 2026</div>
+          <h3 class="day-title">Obsession or Affection ?</h3>
+          <p class="day-text">
+            Nonton Obsession jam 14.45 di Galaxy Mall. Abis itu beli matching
+            keychain — dinamain Kuma dan Mochi — terus foto bareng di photobox
+            buat pertama kalinya. Lanjut makan malam di Bakmi GM, ngomongin
+            banyak hal, dari standar berpasangan masing-masing sampai beban yang
+            selama ini kamu bawa — pertama kalinya aku liat kamu netesin air
+            mata langsung. Karena masih seru, kita geser ke Pom Shell — sampai
+            diusir — dan berakhir di Mie Agam Bangladesh sampai jam 12 malam. Di
+            parkiran, kamu minta dipeluk lagi — udah jadi kebiasaan kamu tiap
+            mau pulang.
+          </p>
+          <p
+            class="day-text"
+            style="margin-top: 1rem; font-style: italic; opacity: 0.85"
+          >
+            (Kalau kamu jadi kepikiran soal beban kamu abis baca ini — tetep
+            semangat yaaa!. Kamu pasti bisa lewatin semua ini. I believe in you,
+            Marcelline!)
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="07"></div>
+        </div>
+      </article>
+
+      <!-- DAY 8 -->
+      <article class="day pending reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 08</span>
+          <div class="day-date">Kamis, 9 Juli 2026</div>
+          <h3 class="day-title">A Pause</h3>
+          <p class="day-text">
+            Hari ini kita sepakat nggak usah ketemu. Sometimes it's good to take
+            a rest off.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="08"></div>
+        </div>
+      </article>
+
+      <!-- DAY 9 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 09</span>
+          <div class="day-date">Jumat, 10 Juli 2026</div>
+          <h3 class="day-title">Sims Date</h3>
+          <p class="day-text">
+            Mulai hari dengan nganterin kamu ke kampus buat pelatihan APAR —
+            walaupun kamu telat bangun sejam dan aku nungguin kamu siap-siap,
+            tetap aku anterin. Kamu bilang, mungkin ini satu-satunya kesempatan
+            aku bisa anterin kamu ke kampus. Malemnya jam 7, kamu ngajak sims
+            date — ke McDonald's Merr, main Sims 4, desain karakter, beli rumah,
+            explore gameplay-nya sampai jam 9. Abis itu muter-muter cari makan
+            tapi nggak ada yang pas, akhirnya balik ke Imba, tapi makan dulu di
+            luar sambil jalan-jalan di Mulyosari. Balik lagi ke Imba karena
+            vibesnya masih asik, sampai jam 2 pagi. Muter-muter PCM, ngemper di
+            Alfamart. Sebelum pulang, seperti biasa, kamu minta peluk lagi.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="09"></div>
+        </div>
+      </article>
+
+      <!-- DAY 10 -->
+      <article class="day pending reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 10</span>
+          <div class="day-date">Sabtu, 11 Juli 2026</div>
+          <h3 class="day-title">Another Pause</h3>
+          <p class="day-text">
+            Nggak ketemu lagi hari ini. Dua hari jeda dalam empat belas hari —
+            nggak banyak, tapi cukup buat masing-masing napas sebentar.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="10"></div>
+        </div>
+      </article>
+
+      <!-- DAY 11 -->
+      <article class="day reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 11</span>
+          <div class="day-date">Minggu, 12 Juli 2026</div>
+          <h3 class="day-title">Clean Slate</h3>
+          <p class="day-text">
+            Sarapan bareng lagi di OYI. Abis itu kamu akhirnya beres-beres kamar yang udah berantakan seminggu — mungkin waktu itu aku bener bener udah nyerah buat nyuruh kamu beresin kamar. Jadinya kamu beresin kamar deh.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="11"></div>
+        </div>
+      </article>
+
+      <!-- DAY 12 -->
+      <article class="day pending reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 12</span>
+          <div class="day-date">Senin, 13 Juli 2026</div>
+          <h3 class="day-title">To Be Written</h3>
+          <p class="day-text">
+            Halaman ini menunggu harinya dulu sebelum bisa diceritakan.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="12"></div>
+        </div>
+      </article>
+
+      <!-- DAY 13 -->
+      <article class="day pending reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 13</span>
+          <div class="day-date">Selasa, 14 Juli 2026</div>
+          <h3 class="day-title">To Be Written</h3>
+          <p class="day-text">
+            Halaman ini menunggu harinya dulu sebelum bisa diceritakan.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="13"></div>
+        </div>
+      </article>
+
+      <!-- DAY 14 — FAREWELL -->
+      <article class="day farewell reveal">
+        <div class="day-dot"></div>
+        <div class="day-card">
+          <span class="day-number">Day 14</span>
+          <div class="day-date">Rabu, 15 Juli 2026</div>
+          <h3 class="day-title">Bontang</h3>
+          <p class="day-text">
+            Hari ini kamu pulang. Belum tahu mau nulis apa di sini — nanti aja
+            diisi setelah harinya beneran lewat.
+          </p>
+        </div>
+        <div class="day-photo">
+          <div class="day-media" data-day="14"></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <div class="divider reveal"></div>
+      <p class="reveal">
+        Kamu nulis surat empat belas hari, aku bikin ini. Dua versi cerita yang
+        sama, dari dua sudut yang beda — punyamu pink, punyaku navy.
+      </p>
+      <p class="reveal sign-off">for Marcelline</p>
+    </section>
+
+    <footer>two colors, fourteen days · 2–15 juli 2026</footer>
+
+    <audio id="bgm" src="assets/song.mp3" loop preload="auto"></audio>
+
+    <button
+      id="musicToggle"
+      class="music-toggle paused"
+      aria-label="Play or pause background music"
+    >
+      <span class="music-bars"
+        ><span></span><span></span><span></span><span></span
+      ></span>
+    </button>
+
+    <div class="lightbox" id="lightbox">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close">
+        ✕
+      </button>
+      <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous">
+        ‹
+      </button>
+      <div class="lightbox-content" id="lightboxContent"></div>
+      <button class="lightbox-next" id="lightboxNext" aria-label="Next">
+        ›
+      </button>
+      <div class="lightbox-index" id="lightboxIndex"></div>
+    </div>
+
+    <script>
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.15, rootMargin: "0px 0px -60px 0px" },
+      );
+
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+
+      // ---------- Background music ----------
+      const bgm = document.getElementById("bgm");
+      const musicToggle = document.getElementById("musicToggle");
+      let musicStarted = false;
+
+      function playMusic() {
+        bgm.volume = 0.5;
+        bgm
+          .play()
+          .then(() => {
+            musicStarted = true;
+            musicToggle.classList.remove("paused");
+          })
+          .catch(() => {
+            // Autoplay blocked — leave button visible in paused state, user can tap it
+            musicToggle.classList.add("paused");
+          });
+      }
+
+      function startOnFirstInteraction() {
+        if (!musicStarted) playMusic();
+        window.removeEventListener("scroll", startOnFirstInteraction);
+        window.removeEventListener("click", startOnFirstInteraction);
+        window.removeEventListener("touchstart", startOnFirstInteraction);
+      }
+
+      window.addEventListener("scroll", startOnFirstInteraction, {
+        once: true,
+        passive: true,
+      });
+      window.addEventListener("click", startOnFirstInteraction, { once: true });
+      window.addEventListener("touchstart", startOnFirstInteraction, {
+        once: true,
+        passive: true,
+      });
+
+      musicToggle.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (bgm.paused) {
+          bgm.play();
+          musicToggle.classList.remove("paused");
+          musicStarted = true;
+        } else {
+          bgm.pause();
+          musicToggle.classList.add("paused");
+        }
+      });
+
+      // ---------- Photo & video gallery ----------
+      // Tambahin nama file di array hari yang sesuai buat nambah foto/video.
+      // Taruh filenya di folder assets/. Urutan di array = urutan tampil.
+      // Format didukung: .jpg .jpeg .png .webp (foto) dan .mp4 .webm .mov (video)
+      const dayMedia = {
+        "01": ["day-01-1.png", "day-01-2.png", "day-01-3.jpeg"],
+        "02": ["day-02-2.mp4"],
+        "03": [],
+        "04": ["day-04-1.jpeg", "day-04-2.mp4"],
+        "05": [
+          "day-05-1.jpeg",
+          "day-05-2.mp4",
+          "day-05-3.mp4",
+          "day-05-4.jpeg",
+        ],
+        "06": ["day-06-1.png"],
+        "07": ["day-07-1.jpeg", "day-07-2.jpeg", "day-07-3.jpeg"],
+        "08": ["day-08-1.jpeg"],
+        "09": [
+          "day-09-1.jpeg",
+          "day-09-2.jpg",
+          "day-09-3.jpeg",
+          "day-09-4.jpeg",
+          "day-09-5.mp4",
+        ],
+        10: ["day-10-1.jpeg"],
+        11: ['day-11-1.MOV', "day-11-2.jpeg"],
+        12: [],
+        13: [],
+        14: [],
+      };
+
+      const videoExts = ["mp4", "webm", "mov", "m4v"];
+
+      function getExt(filename) {
+        return filename.split(".").pop().toLowerCase();
+      }
+
+      function isVideo(filename) {
+        return videoExts.includes(getExt(filename));
+      }
+
+      let lightboxState = { day: null, index: 0 };
+
+      function renderGalleries() {
+        document.querySelectorAll(".day-media").forEach((container) => {
+          const day = container.dataset.day;
+          const files = dayMedia[day] || [];
+
+          if (files.length === 0) {
+            container.classList.add("empty");
+            container.innerHTML = `<p>taruh foto/video hari ini di<br>assets/day-${day}-1.jpg (dst.)</p>`;
+            return;
+          }
+
+          container.classList.remove("empty");
+          container.innerHTML = "";
+
+          files.forEach((filename, index) => {
+            const item = document.createElement("div");
+            item.className = "media-item";
+
+            if (isVideo(filename)) {
+              const video = document.createElement("video");
+              video.src = `assets/${filename}`;
+              video.muted = true;
+              video.playsInline = true;
+              video.preload = "metadata";
+              item.appendChild(video);
+
+              const badge = document.createElement("div");
+              badge.className = "play-badge";
+              badge.innerHTML =
+                '<svg viewBox="0 0 24 24" fill="white"><circle cx="12" cy="12" r="11" fill="rgba(10,22,40,0.55)"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg>';
+              item.appendChild(badge);
+            } else {
+              const img = document.createElement("img");
+              img.src = `assets/${filename}`;
+              img.alt = `Hari ${day}`;
+              img.loading = "lazy";
+              item.appendChild(img);
+            }
+
+            item.addEventListener("click", () => openLightbox(day, index));
+            container.appendChild(item);
+          });
+
+          if (files.length > 1) {
+            const badge = document.createElement("div");
+            badge.className = "media-count";
+            badge.textContent = `${files.length}`;
+            container.appendChild(badge);
+          }
+        });
+      }
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxContent = document.getElementById("lightboxContent");
+      const lightboxIndexEl = document.getElementById("lightboxIndex");
+
+      function openLightbox(day, index) {
+        lightboxState = { day, index };
+        renderLightbox();
+        lightbox.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightboxContent.innerHTML = "";
+        document.body.style.overflow = "";
+      }
+
+      function renderLightbox() {
+        const files = dayMedia[lightboxState.day] || [];
+        if (files.length === 0) return;
+        const filename = files[lightboxState.index];
+        lightboxContent.innerHTML = "";
+
+        if (isVideo(filename)) {
+          const video = document.createElement("video");
+          video.src = `assets/${filename}`;
+          video.controls = true;
+          video.autoplay = true;
+          video.playsInline = true;
+          lightboxContent.appendChild(video);
+        } else {
+          const img = document.createElement("img");
+          img.src = `assets/${filename}`;
+          img.alt = `Hari ${lightboxState.day}`;
+          lightboxContent.appendChild(img);
+        }
+
+        lightboxIndexEl.textContent =
+          files.length > 1
+            ? `${lightboxState.index + 1} / ${files.length}`
+            : "";
+      }
+
+      function lightboxNext() {
+        const files = dayMedia[lightboxState.day] || [];
+        lightboxState.index = (lightboxState.index + 1) % files.length;
+        renderLightbox();
+      }
+
+      function lightboxPrev() {
+        const files = dayMedia[lightboxState.day] || [];
+        lightboxState.index =
+          (lightboxState.index - 1 + files.length) % files.length;
+        renderLightbox();
+      }
+
+      document
+        .getElementById("lightboxClose")
+        .addEventListener("click", closeLightbox);
+      document
+        .getElementById("lightboxNext")
+        .addEventListener("click", lightboxNext);
+      document
+        .getElementById("lightboxPrev")
+        .addEventListener("click", lightboxPrev);
+      lightbox.addEventListener("click", (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (!lightbox.classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        if (e.key === "ArrowRight") lightboxNext();
+        if (e.key === "ArrowLeft") lightboxPrev();
+      });
+
+      // Swipe support for mobile (buttons are hidden on small screens)
+      let touchStartX = 0;
+      lightbox.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartX = e.changedTouches[0].clientX;
+        },
+        { passive: true },
+      );
+      lightbox.addEventListener(
+        "touchend",
+        (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          if (Math.abs(dx) > 40) {
+            if (dx < 0) lightboxNext();
+            else lightboxPrev();
+          }
+        },
+        { passive: true },
+      );
+
+      renderGalleries();
+    </script>
+  </body>
+</html>
