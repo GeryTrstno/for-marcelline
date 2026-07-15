@@ -561,10 +561,19 @@
       }
 
       .closing .sign-off {
-        margin-top: 2rem;
+        margin-top: 0;
+        margin-bottom: 0.3rem;
         font-style: italic;
         color: var(--pink-soft);
         font-size: 1.1rem;
+      }
+
+      .closing .sign-off:first-of-type {
+        margin-top: 2rem;
+      }
+
+      .closing .sign-off:last-of-type {
+        margin-bottom: 1.5rem;
       }
 
       footer {
@@ -1005,14 +1014,14 @@
       </article>
 
       <!-- DAY 12 -->
-      <article class="day pending reveal">
+      <article class="day reveal">
         <div class="day-dot"></div>
         <div class="day-card">
           <span class="day-number">Day 12</span>
           <div class="day-date">Senin, 13 Juli 2026</div>
-          <h3 class="day-title">To Be Written</h3>
+          <h3 class="day-title">There's a Light That Never Goes Out</h3>
           <p class="day-text">
-            Halaman ini menunggu harinya dulu sebelum bisa diceritakan.
+            Kita janjian untuk pergi jalan naik Bus ke Ciputra World, Tapi sebelum itu kamu makan ayam geprek salted egg dulu di Shell. Terus kita naik Bus ke Ciputra World, sesampainya disitu kamu langsung ngajakin Photobox. Setelah itu kita Ikea Date muter muter sambil ngobrolin preferensi masing masing soal rumah, furniture, dan interior. And then we grab some Ice Cream di Resto Ikeanya. Setelah itu kita jalan lagi ke Jalan Tunjungan naik Bus, terus kuku kaki kamu sakit jadi harus beli gunting kuku dulu deh. Setelah itu kita makan di Hot Slice Pizza, dan kita deeptalk sampe mampus disitu, dan setelah semuanya clear, kita keluar buat nikmatin terakhir kalinya kita proper date jalan berdua di Jalan Tunjungan. Kamu gamau pulang dan masih minta muter muter lagi, aku beliin kamu bunga, dan tepat jam 10.30 akhirnya kita pulang. (Jujur disini aku hampir nangis kan karena udah beneran berasa banget pisahnya)
           </p>
         </div>
         <div class="day-photo">
@@ -1026,9 +1035,9 @@
         <div class="day-card">
           <span class="day-number">Day 13</span>
           <div class="day-date">Selasa, 14 Juli 2026</div>
-          <h3 class="day-title">To Be Written</h3>
+          <h3 class="day-title">Reset</h3>
           <p class="day-text">
-            Halaman ini menunggu harinya dulu sebelum bisa diceritakan.
+            Setelah Capek jalan jalan kemaren, hari ini aku sibuk ngurusin semhas temen temen aku, dan kamu jalan - jalan sama temen kamu. Kita nggak ketemu hari ini, tapi aku yakin kita berdua butuh waktu buat diri sendiri sebentar.
           </p>
         </div>
         <div class="day-photo">
@@ -1042,10 +1051,9 @@
         <div class="day-card">
           <span class="day-number">Day 14</span>
           <div class="day-date">Rabu, 15 Juli 2026</div>
-          <h3 class="day-title">Bontang</h3>
+          <h3 class="day-title">Before Sunrise, Again</h3>
           <p class="day-text">
-            Hari ini kamu pulang. Belum tahu mau nulis apa di sini — nanti aja
-            diisi setelah harinya beneran lewat.
+            Hari ini kamu pulangg. Aku gatau mau tulis apa disini, nanti aja diisi kalo udah harinya beneran lewat yaa. (Ingetin aku buat isi ini.)
           </p>
         </div>
         <div class="day-photo">
@@ -1057,10 +1065,13 @@
     <section class="closing">
       <div class="divider reveal"></div>
       <p class="reveal">
-        Kamu nulis surat empat belas hari, aku bikin ini. Dua versi cerita yang
-        sama, dari dua sudut yang beda — punyamu pink, punyaku navy.
+        Ini bukan cuma tulisan biasa — ini kenang-kenangan yang aku bikin, biar empat belas hari ini nggak cuma jadi ingatan yang lama-lama pudar. Mungkin ada momen yang kelewat buat diceritain, tapi aku harap ini bisa jadi tempat buat kamu balik lagi, kapanpun kamu kangen sama 14 hari pertama kita.</p>
+      <p class="reveal">
+        Setelah Dua minggu ini, aku sangat bersyukur bisa kenal dan deket sama kamu. Makasih yaaa udah jadi warna baru di hidup akuu, ganyangka aku bisa ngerasain warna itu seumur umur. You are special to me, so I will try my best to love you, to make you happy, and to be by you side, Always.
       </p>
-      <p class="reveal sign-off">for Marcelline</p>
+      <p class="reveal sign-off">Sincerely,</p>
+      <p class="reveal sign-off">Yours.</p>
+
     </section>
 
     <footer>two colors, fourteen days · 2–15 juli 2026</footer>
@@ -1163,7 +1174,7 @@
       const dayMedia = {
         "01": ["day-01-1.PNG", "day-01-2.PNG", "day-01-3.JPEG"],
         "02": ["day-02-2.mp4"],
-        "03": [],
+        "03": ["day-03-1.JPEG"],
         "04": ["day-04-1.JPEG", "day-04-2.mp4"],
         "05": [
           "day-05-1.JPEG",
@@ -1183,9 +1194,9 @@
         ],
         10: ["day-10-1.JPEG"],
         11: ['day-11-1.MOV', "day-11-2.jpeg"],
-        12: [],
-        13: [],
-        14: [],
+        12: ['day-12-1.JPEG', 'day-12-2.JPEG', 'day-12-3.JPEG', 'day-12-4.JPEG', 'day-12-5.JPG', 'day-12-6.JPEG', 'day-12-7.MP4'],
+        13: ['day-13-1.jpg', 'day-13-2.PNG'],
+        14: ['day-14-1.JPEG'],
       };
 
       const videoExts = ["mp4", "webm", "mov", "m4v"];
